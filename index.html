@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamud_5000</title>
+
+    
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --primary:#4db8ff;
+    --secondary:#ffffff;
+    --dark:#0d1117;
+    --card:#161b22;
+    --text:#ffffff;
+}
+
+body{
+    background:var(--dark);
+    color:var(--text);
+}
+
+/* Light Mode */
+
+body.light{
+    --dark:#ffffff;
+    --card:#f0f0f0;
+    --text:#111111;
+}
+
+/* Navbar */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.8);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+#themeBtn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:1.3rem;
+    cursor:pointer;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.7),
+        rgba(0,0,0,.8)
+    );
+}
+
+.hero h1{
+    font-size:5rem;
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.4rem;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.yt-btn,
+.explore-btn{
+    padding:15px 30px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.yt-btn{
+    background:var(--primary);
+    color:black;
+}
+
+.explore-btn{
+    border:2px solid var(--primary);
+    color:white;
+}
+
+.yt-btn:hover,
+.explore-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Sections */
+
+section{
+    padding:100px 10%;
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:2.5rem;
+    color:var(--primary);
+}
+
+/* Clock */
+
+.clock-section{
+    text-align:center;
+}
+
+#clock{
+    font-size:3rem;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+/* Search */
+
+#searchInput{
+    width:100%;
+    padding:15px;
+    margin-bottom:30px;
+    border:none;
+    border-radius:10px;
+    background:var(--card);
+    color:var(--text);
+}
+
+/* Videos */
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.video-card{
+    background:var(--card);
+    padding:15px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.video-card:hover{
+    transform:translateY(-8px);
+}
+
+.video-card iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:10px;
+}
+
+.video-card h3{
+    margin-top:10px;
+}
+
+/* Shorts */
+
+.shorts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.short-card{
+    background:var(--card);
+    padding:80px 20px;
+    border-radius:15px;
+    text-align:center;
+    font-size:1.2rem;
+    transition:.3s;
+}
+
+.short-card:hover{
+    transform:scale(1.05);
+}
+
+/* Community */
+
+.community-post{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.community-post h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+/* FAQ */
+
+.faq-item{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.faq-item h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+/* Back To Top */
+
+#topBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:var(--primary);
+    color:black;
+    font-size:1.5rem;
+    cursor:pointer;
+    display:none;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#000;
+}
+
+/* Animation */
+
+.video-card,
+.short-card,
+.community-post,
+.faq-item{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    section{
+        padding:80px 5%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Hamud_5000
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#shorts">Shorts</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <button id="themeBtn">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+</nav>
+
+<section id="home" class="hero">
+
+    <h1>HAMUD_5000</h1>
+
+    <p>
+        Gaming Content • Entertainment
+    </p>
+
+    <div class="hero-buttons">
+
+        <a
+        href="https://www.youtube.com/@Hamud_5000"
+        target="_blank"
+        class="yt-btn">
+
+            Subscribe
+
+        </a>
+
+        <a href="#videos" class="explore-btn">
+
+            Explore Videos
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="clock-section">
+
+    <h2>Current Time</h2>
+
+    <div id="clock">
+        00:00:00
+    </div>
+
+</section>
+
+<section id="videos">
+
+    <h2>Featured Videos</h2>
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search videos...">
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <iframe
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            allowfullscreen>
+            </iframe>
+
+            <h3>Featured Video</h3>
+        </div>
+
+        <div class="video-card">
+            <iframe
+            src="https://www.youtube.com/embed/jNQXAC9IVRw"
+            allowfullscreen>
+            </iframe>
+
+            <h3>Latest Upload</h3>
+        </div>
+
+        <div class="video-card">
+            <iframe
+            src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+            allowfullscreen>
+            </iframe>
+
+            <h3>Community Favorite</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="shorts">
+
+    <h2>Shorts</h2>
+
+    <div class="shorts-grid">
+
+        <div class="short-card">
+            Short #1
+        </div>
+
+        <div class="short-card">
+            Short #2
+        </div>
+
+        <div class="short-card">
+            Short #3
+        </div>
+
+    </div>
+
+</section>
+
+<section id="community">
+
+    <h2>Community</h2>
+
+    <div class="community-post">
+
+        <h3>Welcome!</h3>
+
+        <p>
+            Thanks for supporting Hamud_5000.
+            More videos coming soon!
+        </p>
+
+    </div>
+
+    <div class="community-post">
+
+        <h3>New Upload</h3>
+
+        <p>
+            Check out the latest content on the channel.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="faq">
+
+    <h2>FAQ</h2>
+
+    <div class="faq-item">
+
+        <h3>
+            How often do you upload?
+        </h3>
+
+        <p>
+            Regularly whenever new content is ready.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>
+            What content do you make?
+        </h3>
+
+        <p>
+            Gaming and entertainment videos.
+        </p>
+
+    </div>
+
+</section>
+
+<button id="topBtn">
+    ↑
+</button>
+
+<footer>
+
+    <p>
+        © 2026 Hamud_5000
+    </p>
+
+</footer>
+
+<script>
+// ==========================
+// LIVE CLOCK
+// ==========================
+
+function updateClock() {
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    const clock = document.getElementById("clock");
+
+    if (clock) {
+        clock.textContent = `${hours}:${minutes}:${seconds}`;
+    }
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+// ==========================
+// DARK MODE
+// ==========================
+
+const themeBtn = document.getElementById("themeBtn");
+
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light");
+}
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+
+        document.body.classList.toggle("light");
+
+        if (document.body.classList.contains("light")) {
+            localStorage.setItem("theme", "light");
+        } else {
+            localStorage.setItem("theme", "dark");
+        }
+    });
+}
+
+
+// ==========================
+// VIDEO SEARCH
+// ==========================
+
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+
+    searchInput.addEventListener("keyup", () => {
+
+        const filter =
+            searchInput.value.toLowerCase();
+
+        const cards =
+            document.querySelectorAll(".video-card");
+
+        cards.forEach(card => {
+
+            const title =
+                card.textContent.toLowerCase();
+
+            if (title.includes(filter)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+}
+
+
+// ==========================
+// BACK TO TOP BUTTON
+// ==========================
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 300) {
+
+        topBtn.style.display = "block";
+
+    } else {
+
+        topBtn.style.display = "none";
+
+    }
+
+});
+
+if (topBtn) {
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+
+// ==========================
+// VISITOR COUNTER
+// ==========================
+
+let visits =
+    localStorage.getItem("hamud_visits");
+
+if (!visits) {
+    visits = 0;
+}
+
+visits++;
+
+localStorage.setItem(
+    "hamud_visits",
+    visits
+);
+
+console.log(
+    "Visitor Count:",
+    visits
+);
+
+
+// ==========================
+// SCROLL ANIMATION
+// ==========================
+
+const observer = new IntersectionObserver(
+
+(entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.style.opacity = "1";
+            entry.target.style.transform =
+                "translateY(0px)";
+
+        }
+
+    });
+
+},
+
+{
+    threshold: 0.15
+}
+
+);
+
+const animatedElements =
+document.querySelectorAll(
+".video-card, .short-card, .community-post, .faq-item"
+);
+
+animatedElements.forEach(el => {
+
+    el.style.opacity = "0";
+    el.style.transform = "translateY(40px)";
+    el.style.transition =
+        "all 0.6s ease";
+
+    observer.observe(el);
+
+});
+
+
+// ==========================
+// NAVBAR ACTIVE LINK
+// ==========================
+
+const sections =
+document.querySelectorAll("section");
+
+const navLinks =
+document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+        if (scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (
+            link.getAttribute("href")
+            === "#" + current
+        ) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// ==========================
+// CONSOLE WELCOME MESSAGE
+// ==========================
+
+console.log(`
+====================================
+ Welcome to Hamud_5000 Website
+ Gaming Content • Entertainment
+====================================
+`);
+</script>
+
+
+
+</body>
+</html>
